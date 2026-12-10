@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Env and local notes
+.env
+.env.*
+!.env.example
+STATE.md
+CLAUDE.md
