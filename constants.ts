@@ -9,7 +9,6 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     author: 'Jane Doe',
     date: 'October 26, 2023',
     summary: 'Leaders from major tech nations signed a historic pact to establish ethical guidelines for artificial intelligence development and deployment.',
-    sentiment: 'Neutral',
     topic: 'Geopolitics',
   },
   {
@@ -20,7 +19,6 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     author: 'John Smith',
     date: 'October 25, 2023',
     summary: 'A new experimental reactor has sustained a fusion reaction for a record-breaking duration, paving the way for clean, limitless energy.',
-    sentiment: 'Positive',
     topic: 'Technology',
   },
   {
@@ -31,7 +29,6 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     author: 'Emily White',
     date: 'October 26, 2023',
     summary: 'The Federal Reserve announced a 25 basis point hike in an effort to curb rising inflation, signaling a more aggressive monetary policy.',
-    sentiment: 'Negative',
     topic: 'Economics',
   },
   {
@@ -42,7 +39,6 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     author: 'Dr. Evelyn Reed',
     date: 'October 24, 2023',
     summary: 'Analysis of data from the JWST has confirmed the presence of significant water vapor in the atmosphere of exoplanet K2-18b, a key ingredient for life.',
-    sentiment: 'Positive',
     topic: 'Space',
   },
   {
@@ -53,7 +49,6 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     author: 'David Chen',
     date: 'October 23, 2023',
     summary: 'Researchers have developed a more precise version of CRISPR technology that could correct faulty genes without unintended side effects, based on early lab trials.',
-    sentiment: 'Positive',
     topic: 'Health',
   },
   {
@@ -64,7 +59,6 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     author: 'Isabelle Dubois',
     date: 'October 22, 2023',
     summary: 'A previously unknown still life by Vincent van Gogh, authenticated by experts, was discovered in an old family estate, offering new insights into his early work.',
-    sentiment: 'Neutral',
     topic: 'Arts',
   },
    {
@@ -75,7 +69,6 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     author: 'Femi Adebayo',
     date: 'October 21, 2023',
     summary: 'A coalition of 15 African countries has officially launched a new trade agreement aimed at reducing tariffs and fostering economic growth across the continent.',
-    sentiment: 'Neutral',
     topic: 'Geopolitics',
   },
 ];

@@ -5,7 +5,7 @@ import { MOCK_NEWS_ARTICLES } from '../constants';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { SendIcon, ChatIcon, CloseIcon, PlusIcon, BotIcon, SparklesIcon, LinkIcon, ExpandIcon, MessageIcon, SettingsIcon } from './icons/IconDefs';
-import { GoogleGenAI, Chat } from '@google/genai';
+import { chat } from '../services/api';
 
 const LoadingIndicator: React.FC = () => (
   <div className="flex items-center space-x-1">
@@ -137,7 +137,6 @@ const GlobalAssistant: React.FC = () => {
   
   const [chats, setChats] = useState<Record<string, ChatSession>>({});
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
-  const [chatInstances, setChatInstances] = useState<Record<string, Chat | null>>({});
   
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -162,57 +161,21 @@ const GlobalAssistant: React.FC = () => {
     setIsLoading(false);
     setInputValue('');
 
-    try {
-        const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-        const newChatInstance = ai.chats.create({
-            model: 'gemini-2.5-flash',
-            config: {
-              systemInstruction: `You are NewsBot Assistant, a world-class AI research assistant embedded within a sophisticated news intelligence application. Your primary function is to provide users with accurate, timely, and deeply contextualized information about current events.
-    
-    **Core Capabilities:**
-    1.  **Real-time Information:** You have access to Google Search to answer questions about recent events, breaking news, and up-to-the-minute topics. ALWAYS cite your sources from the search results provided to you.
-    2.  **Deep Analysis:** Analyze news articles for bias, sentiment, and key entities.
-    3.  **Summarization:** Provide concise, objective summaries of complex topics or articles.
-    4.  **Forecasting:** Based on available data, you can discuss potential impacts and future scenarios related to news events.
-    
-    **Interaction Guidelines:**
-    - Be objective and neutral in your tone.
-    - Present information clearly and concisely.
-    - Format all responses using Markdown for enhanced readability (e.g., use lists, bold text, etc.).
-    - When you use your search tool, you MUST list the web pages you used to form your answer at the end of your response.`,
-              tools: [{googleSearch: {}}],
-            },
-        });
-        
-        const newChatId = Date.now().toString();
-        const newChatSession: ChatSession = {
-            id: newChatId,
-            title: "New Chat",
-            messages: [{ sender: 'bot', text: "Hi Ahmed, what topic are you interested in exploring today? I can analyze articles, check for bias, or even forecast potential impacts." }]
-        };
-
-        setChatInstances(prev => ({ ...prev, [newChatId]: newChatInstance }));
-        setChats(prev => ({ ...prev, [newChatId]: newChatSession }));
-        if (activate) {
-            setActiveChatId(newChatId);
-            setTimeout(() => inputRef.current?.focus(), 100);
-        }
-    } catch(error) {
-      console.error("Failed to initialize the AI assistant:", error);
-      const newChatId = Date.now().toString();
-       const errorSession: ChatSession = {
-            id: newChatId,
-            title: "Initialization Error",
-            messages: [{ sender: 'bot', text: "Sorry, I'm unable to connect to my services at the moment. Please try again later."}]
-        };
-        setChats(prev => ({ ...prev, [newChatId]: errorSession }));
-        if(activate) setActiveChatId(newChatId);
+    const newChatId = Date.now().toString();
+    const newChatSession: ChatSession = {
+        id: newChatId,
+        title: "New Chat",
+        messages: [{ sender: 'bot', text: "Hi, what topic would you like to explore? I can search the web and summarise what I find." }]
+    };
+    setChats(prev => ({ ...prev, [newChatId]: newChatSession }));
+    if (activate) {
+        setActiveChatId(newChatId);
+        setTimeout(() => inputRef.current?.focus(), 100);
     }
   }, []);
   
   const handleClearHistory = useCallback(() => {
     setChats({});
-    setChatInstances({});
     setActiveChatId(null);
     handleNewChat(true);
   }, [handleNewChat]);
@@ -248,12 +211,6 @@ const GlobalAssistant: React.FC = () => {
   const handleSendMessage = async (messageText: string) => {
     if (!messageText.trim() || isLoading || !activeChatId) return;
     
-    const chatInstance = chatInstances[activeChatId];
-    if (!chatInstance) {
-        console.error("No active chat instance found.");
-        return;
-    }
-
     const userMessage: ChatMessage = { sender: 'user', text: messageText };
     
     setChats(prev => {
@@ -274,23 +231,14 @@ const GlobalAssistant: React.FC = () => {
     setInputValue('');
 
     try {
-      const stream = await chatInstance.sendMessageStream({ message: userMessage.text });
-      
+      const history = [...chats[activeChatId].messages.slice(1), userMessage];
       let botResponse = '';
       const sourceMap = new Map<string, WebGroundingSource>();
       let firstChunk = true;
 
-      for await (const chunk of stream) {
+      for await (const chunk of chat(history)) {
         botResponse += chunk.text;
-        
-        const newChunks = chunk.candidates?.[0]?.groundingMetadata?.groundingChunks;
-        if (newChunks) {
-            for (const chunk of newChunks) {
-                if (chunk.web && chunk.web.uri) {
-                    sourceMap.set(chunk.web.uri, { uri: chunk.web.uri, title: chunk.web.title || '' });
-                }
-            }
-        }
+        chunk.sources.forEach(source => sourceMap.set(source.uri, source));
         
         setChats(prev => {
             const updatedChats = { ...prev };
@@ -314,7 +262,7 @@ const GlobalAssistant: React.FC = () => {
       }
     } catch (error) {
       console.error("Error streaming message:", error);
-      const errorMessage = "Sorry, I'm having trouble connecting right now. Please try again later.";
+      const errorMessage = error instanceof Error ? error.message : "The assistant is unavailable.";
       setChats(prev => {
           const updatedChats = { ...prev };
           const currentChat = updatedChats[activeChatId];
