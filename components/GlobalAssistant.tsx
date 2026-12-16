@@ -181,15 +181,8 @@ const GlobalAssistant: React.FC = () => {
   }, [handleNewChat]);
 
   useEffect(() => {
-    const handleStorageChange = (event: StorageEvent) => {
-        if (event.key === 'newsbot_clear_chat_trigger') {
-            handleClearHistory();
-        }
-    };
-    window.addEventListener('storage', handleStorageChange);
-    return () => {
-        window.removeEventListener('storage', handleStorageChange);
-    };
+    window.addEventListener('newsbot:clear-chats', handleClearHistory);
+    return () => window.removeEventListener('newsbot:clear-chats', handleClearHistory);
   }, [handleClearHistory]);
 
 
