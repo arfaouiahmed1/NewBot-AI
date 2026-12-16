@@ -1,0 +1,87 @@
+{
+  "train_size": 3868,
+  "test_size": 968,
+  "best_alpha": 0.1,
+  "majority_class": {
+    "accuracy": 0.59400826446281,
+    "macro_f1": 0.2484337869950313,
+    "per_class": {
+      "negative": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 121.0
+      },
+      "neutral": {
+        "precision": 0.59400826446281,
+        "recall": 1.0,
+        "f1-score": 0.7453013609850939,
+        "support": 575.0
+      },
+      "positive": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 272.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        121,
+        0
+      ],
+      [
+        0,
+        575,
+        0
+      ],
+      [
+        0,
+        272,
+        0
+      ]
+    ]
+  },
+  "tfidf_logreg": {
+    "accuracy": 0.7830578512396694,
+    "macro_f1": 0.7415839579972799,
+    "per_class": {
+      "negative": {
+        "precision": 0.7403846153846154,
+        "recall": 0.6363636363636364,
+        "f1-score": 0.6844444444444444,
+        "support": 121.0
+      },
+      "neutral": {
+        "precision": 0.825503355704698,
+        "recall": 0.8556521739130435,
+        "f1-score": 0.8403074295473953,
+        "support": 575.0
+      },
+      "positive": {
+        "precision": 0.7052238805970149,
+        "recall": 0.6948529411764706,
+        "f1-score": 0.7,
+        "support": 272.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        77,
+        29,
+        15
+      ],
+      [
+        19,
+        492,
+        64
+      ],
+      [
+        8,
+        75,
+        189
+      ]
+    ]
+  }
+}
