@@ -4,6 +4,7 @@ import { MOCK_NEWS_ARTICLES, MOCK_PERSPECTIVES } from '../constants';
 import type { NewsArticle, PerspectiveArticle } from '../types';
 import { BackArrowIcon, QuoteIcon } from '../components/icons/IconDefs';
 import { SummaryIcon, SentimentIcon, EntityIcon, PerspectiveIcon, PollIcon } from '../components/icons/MoreIcons';
+import { useClassification } from '../services/useClassification';
 
 const BiasMeter: React.FC<{ bias: PerspectiveArticle['bias'] }> = ({ bias }) => {
     const positions = {
@@ -109,12 +110,32 @@ const EntityTag: React.FC<{ label: string; type: string }> = ({ label, type }) =
     )
 };
 
-interface SentimentData {
-    positive: number;
-    neutral: number;
-    negative: number;
-    summary: string;
-}
+const SampleData: React.FC = () => (
+    <p className="text-xs text-amber-300/80 mb-2">Sample data, not a model output.</p>
+);
+
+const SentimentPanel: React.FC<{ text: string }> = ({ text }) => {
+    const { result, error } = useClassification(text, true);
+    if (error) return <p className="text-sm text-slate-400">{error}</p>;
+    if (!result) return <p className="text-sm text-slate-400">Classifying…</p>;
+    const colors = { positive: 'bg-green-500', neutral: 'bg-slate-400', negative: 'bg-red-500' };
+    return (
+        <div className="space-y-3">
+            <div className="w-full bg-slate-700 rounded-full h-4 flex overflow-hidden">
+                {(['positive', 'neutral', 'negative'] as const).map(label => (
+                    <div key={label} className={`${colors[label]} h-full`} style={{ width: `${result.probabilities[label] * 100}%` }} title={`${label}: ${(result.probabilities[label] * 100).toFixed(0)}%`} />
+                ))}
+            </div>
+            <p className="text-sm text-slate-300">
+                Predicted <span className="font-bold text-white">{result.label}</span> ({(result.probabilities[result.label] * 100).toFixed(0)}%).
+            </p>
+            <p className="text-sm text-slate-400">
+                Words that moved it (LIME): {result.words?.map(w => `${w.word} ${w.weight > 0 ? '+' : ''}${w.weight.toFixed(2)}`).join(', ')}
+            </p>
+            <p className="text-xs text-slate-500">The model learned from financial news, so treat other topics with caution.</p>
+        </div>
+    );
+};
 
 interface EntityData {
     label: string;
@@ -127,7 +148,6 @@ const DeepDive: React.FC = () => {
   const [activeTab, setActiveTab] = useState('Summary');
 
   const [summaryPoints, setSummaryPoints] = useState<string[]>([]);
-  const [sentiment, setSentiment] = useState<SentimentData | null>(null);
   const [entities, setEntities] = useState<EntityData[]>([]);
 
   const fullArticleText = `
@@ -156,13 +176,6 @@ const DeepDive: React.FC = () => {
             'Critics view it as a crucial first step, but its success depends on implementation.'
         ]);
 
-        setSentiment({
-            positive: 15,
-            neutral: 80,
-            negative: 5,
-            summary: "The article maintains a largely neutral and objective tone, focusing on reporting the facts of the agreement."
-        });
-
         setEntities([
             { label: 'Group of Seven (G7)', type: 'Organization' },
             { label: 'Global AI Accord', type: 'Topic' },
@@ -182,28 +195,25 @@ const DeepDive: React.FC = () => {
   const renderTabContent = () => {
     switch (activeTab) {
         case 'Summary':
-            return <ul className="list-disc list-inside space-y-2 text-slate-300">
+            return <><SampleData /><ul className="list-disc list-inside space-y-2 text-slate-300">
                 {summaryPoints.map((point, index) => <li key={index}>{point}</li>)}
-            </ul>;
+            </ul></>;
         case 'Bias & Sentiment':
-            return sentiment && <div className="text-slate-300 space-y-4">
+            return <div className="text-slate-300 space-y-4">
                 <div>
                     <h4 className="font-semibold text-white mb-2">Sentiment Analysis</h4>
-                    <div className="w-full bg-slate-700 rounded-full h-4 flex overflow-hidden">
-                        <div className="bg-green-500 h-full" style={{width: `${sentiment.positive}%`}} title={`Positive: ${sentiment.positive}%`}></div>
-                        <div className="bg-slate-400 h-full" style={{width: `${sentiment.neutral}%`}} title={`Neutral: ${sentiment.neutral}%`}></div>
-                        <div className="bg-red-500 h-full" style={{width: `${sentiment.negative}%`}} title={`Negative: ${sentiment.negative}%`}></div>
-                    </div>
-                    <p className="text-sm text-slate-400 mt-2">{sentiment.summary}</p>
+                    <SentimentPanel text={`${article.headline}. ${article.summary}`} />
                 </div>
                 <div>
                     <h4 className="font-semibold text-white mb-2">Source Political Bias</h4>
+                    <SampleData />
                     <BiasMeter bias='Center'/>
                     <p className="text-sm text-slate-400 mt-2">Reuters is rated as a <span className="font-bold text-white">Center</span> source, known for objective reporting with minimal partisan lean.</p>
                 </div>
             </div>;
         case 'Key Entities':
             return <div className="text-slate-300 flex flex-wrap gap-3">
+                <div className="w-full"><SampleData /></div>
                 {entities.map(entity => <EntityTag key={entity.label} label={entity.label} type={entity.type} />)}
             </div>;
         default:

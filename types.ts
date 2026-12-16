@@ -6,11 +6,19 @@ export interface NewsArticle {
   author: string;
   date: string;
   summary: string;
-  sentiment: 'Neutral' | 'Positive' | 'Negative';
   topic: string;
 }
 
 export type Bias = 'Left' | 'Center-Left' | 'Center' | 'Center-Right' | 'Right';
+
+export type Sentiment = 'negative' | 'neutral' | 'positive';
+
+export interface Classification {
+  label: Sentiment;
+  probabilities: Record<Sentiment, number>;
+  /** Present only when an explanation was asked for. */
+  words?: { word: string; weight: number }[];
+}
 
 export interface PerspectiveArticle {
   id: string;

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import type { NewsArticle } from '../types';
 import { ShieldIcon } from './icons/IconDefs';
+import { useClassification } from '../services/useClassification';
 
 interface NewsCardProps {
   article: NewsArticle;
@@ -9,12 +10,11 @@ interface NewsCardProps {
 }
 
 const NewsCard: React.FC<NewsCardProps> = ({ article, index = 0 }) => {
-  const getSentimentColor = (sentiment: string) => {
-    switch (sentiment) {
-      case 'Positive': return 'bg-green-500/20 text-green-300';
-      case 'Negative': return 'bg-red-500/20 text-red-300';
-      default: return 'bg-slate-500/20 text-slate-300';
-    }
+  const { result, error } = useClassification(`${article.headline}. ${article.summary}`);
+  const sentimentColors = {
+    positive: 'bg-green-500/20 text-green-300',
+    negative: 'bg-red-500/20 text-red-300',
+    neutral: 'bg-slate-500/20 text-slate-300',
   };
 
   return (
@@ -38,8 +38,8 @@ const NewsCard: React.FC<NewsCardProps> = ({ article, index = 0 }) => {
 
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
-          <span className={`px-2 py-1 text-xs font-semibold rounded-full ${getSentimentColor(article.sentiment)}`}>
-            {article.sentiment}
+          <span className={`px-2 py-1 text-xs font-semibold rounded-full capitalize ${result ? sentimentColors[result.label] : 'bg-slate-500/20 text-slate-400'}`} title={error ?? undefined}>
+            {result?.label ?? (error ? 'Not classified' : '…')}
           </span>
           <span className="px-2 py-1 text-xs font-semibold rounded-full bg-blue-500/20 text-blue-300">
             {article.topic}
