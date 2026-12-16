@@ -41,7 +41,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 In a second terminal:
 
 ```bash
-npm install --ignore-scripts
+npm ci --ignore-scripts
 npm run dev
 ```
 
@@ -56,7 +56,7 @@ The API has no login or rate limit, so keep it on your own machine.
 npx tsc --noEmit
 ```
 
-`python -m ml.explain` rewrites the error report.
+CI retrains the model and fails if the table above no longer reproduces. `python -m ml.explain` rewrites the error report.
 
 ## Not done
 

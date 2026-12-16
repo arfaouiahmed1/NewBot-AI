@@ -9,6 +9,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 from sklearn.model_selection import GridSearchCV
 from sklearn.pipeline import make_pipeline
+from threadpoolctl import threadpool_limits
 
 from ml import config, data
 
@@ -59,7 +60,9 @@ def markdown(metrics):
 
 def main():
     x_train, x_test, y_train, y_test = data.split(data.load())
-    search = build_search().fit(x_train, y_train)
+    # On a problem this small, BLAS threads contend and make the search many times slower.
+    with threadpool_limits(limits=1):
+        search = build_search().fit(x_train, y_train)
     majority = DummyClassifier(strategy="most_frequent").fit(x_train, y_train)
 
     metrics = {

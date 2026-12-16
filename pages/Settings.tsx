@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import SampleData from '../components/SampleData';
 import { ProfileIcon, ChatIcon, SettingsIcon } from '../components/icons/IconDefs';
 import { AccountIcon, NotificationIcon, AppearanceIcon, ContentIcon, AccessibilityIcon, PrivacyIcon, InfoIcon } from '../components/icons/MoreIcons';
 
@@ -75,7 +76,7 @@ const Settings: React.FC = () => {
 
     const handleClearChatHistory = () => {
         if (window.confirm("Are you sure you want to permanently delete all chat history? This action cannot be undone.")) {
-            localStorage.setItem('newsbot_clear_chat_trigger', Date.now().toString());
+            window.dispatchEvent(new Event('newsbot:clear-chats'));
             // Optionally, show a success toast here
         }
     }
@@ -99,7 +100,7 @@ const Settings: React.FC = () => {
                         <h2 className="text-xl font-bold border-b border-slate-700 pb-2 mb-4">Account Information</h2>
                         <div className="space-y-4">
                             <div className="flex items-center justify-between">
-                                <div><p className="font-semibold">Email Address</p><p className="text-slate-400">ahmed@example.com</p></div>
+                                <div><p className="font-semibold">Email Address</p><p className="text-slate-400">guest@example.com</p></div>
                                 <button className="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-4 py-2 rounded-md text-sm transition-colors">Change</button>
                             </div>
                             <div className="flex items-center justify-between">

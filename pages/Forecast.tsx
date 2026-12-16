@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import SampleData from '../components/SampleData';
 import { useParams } from 'react-router-dom';
 import { MOCK_FORECASTS } from '../constants';
 import type { ForecastNode, ForecastOutcome } from '../types';
@@ -112,6 +113,7 @@ const Forecast: React.FC = () => {
       <div className="flex-1 flex flex-col h-full overflow-y-auto">
         <header className="mb-8 flex-shrink-0">
           <h1 className="text-3xl font-bold text-white">Forecast</h1>
+          <SampleData />
         </header>
 
         <div className="flex-1 flex flex-col items-center justify-center space-y-10">

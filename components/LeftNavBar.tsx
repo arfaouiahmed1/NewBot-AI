@@ -42,10 +42,10 @@ const LeftNavBar: React.FC = () => {
       <div className="mt-auto flex flex-col space-y-2">
         <div className="flex items-center space-x-3 p-3 bg-slate-800/50 rounded-lg">
             <div className="w-10 h-10 bg-slate-700 rounded-full flex items-center justify-center">
-                <span className="text-lg font-bold text-slate-400">A</span>
+                <span className="text-lg font-bold text-slate-400">G</span>
             </div>
             <div>
-                <p className="font-semibold text-white">Ahmed</p>
+                <p className="font-semibold text-white">Guest</p>
                 <p className="text-xs text-slate-400">Pro Member</p>
             </div>
         </div>

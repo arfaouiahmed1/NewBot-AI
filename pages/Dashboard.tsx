@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import SampleData from '../components/SampleData';
 import NewsCard from '../components/NewsCard';
 import type { NewsArticle } from '../types';
 import { MOCK_NEWS_ARTICLES } from '../constants';
@@ -17,8 +18,8 @@ const Dashboard: React.FC = () => {
   return (
     <div className="w-full h-screen overflow-y-auto p-8">
       <header className="mb-8">
-        <h1 className="text-3xl font-bold text-white">Good evening, Ahmed.</h1>
-        <p className="text-slate-400">Your personalized 'For You' news feed.</p>
+        <h1 className="text-3xl font-bold text-white">Good evening.</h1>
+        <p className="text-slate-400">Demo headlines. Only the sentiment badge comes from the model.</p>
       </header>
 
       <div className="mb-8">
