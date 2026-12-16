@@ -29,3 +29,9 @@ dist-ssr
 !.env.example
 STATE.md
 CLAUDE.md
+
+# Python, downloaded data and trained models
+.venv/
+__pycache__/
+data/
+artifacts/
