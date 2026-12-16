@@ -1,4 +1,5 @@
 import React from 'react';
+import SampleData from '../components/SampleData';
 import { ReadIcon, ViewedIcon, FollowedIcon } from '../components/icons/MoreIcons';
 
 const Profile: React.FC = () => {
@@ -7,15 +8,16 @@ const Profile: React.FC = () => {
   return (
     <div className="p-8 text-white max-w-4xl mx-auto">
       <h1 className="text-3xl font-bold mb-8">Profile</h1>
+      <SampleData />
 
       {/* Profile Card */}
       <div className="bg-slate-900/50 border border-slate-800 rounded-lg p-8 flex items-center space-x-8 mb-10">
         <div className="w-24 h-24 bg-slate-700 rounded-full flex items-center justify-center">
-          <span className="text-4xl font-bold text-slate-400">A</span>
+          <span className="text-4xl font-bold text-slate-400">G</span>
         </div>
         <div>
-          <h2 className="text-2xl font-bold">Ahmed</h2>
-          <p className="text-slate-400">ahmed@example.com</p>
+          <h2 className="text-2xl font-bold">Guest</h2>
+          <p className="text-slate-400">guest@example.com</p>
           <p className="mt-2">
             <span className="px-3 py-1 text-sm font-semibold rounded-full bg-[#64FFDA]/20 text-[#64FFDA]">
               Pro Member

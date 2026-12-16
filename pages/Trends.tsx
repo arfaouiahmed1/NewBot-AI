@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import SampleData from '../components/SampleData';
 import { MOCK_TRENDING_TOPICS, MOCK_NEWS_ARTICLES } from '../constants';
 import type { TrendingTopic, NewsArticle } from '../types';
 import NewsCard from '../components/NewsCard';
@@ -35,6 +36,7 @@ const Trends: React.FC = () => {
       <header className="mb-8">
         <h1 className="text-3xl font-bold text-white">Trending Topics</h1>
         <p className="text-slate-400">Discover what's capturing the world's attention right now.</p>
+        <SampleData />
       </header>
 
       {/* Top Trending Topics */}

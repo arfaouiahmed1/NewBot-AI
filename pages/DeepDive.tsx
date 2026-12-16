@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import SampleData from '../components/SampleData';
 import { useParams, Link } from 'react-router-dom';
 import { MOCK_NEWS_ARTICLES, MOCK_PERSPECTIVES } from '../constants';
 import type { NewsArticle, PerspectiveArticle } from '../types';
@@ -109,10 +110,6 @@ const EntityTag: React.FC<{ label: string; type: string }> = ({ label, type }) =
         </div>
     )
 };
-
-const SampleData: React.FC = () => (
-    <p className="text-xs text-amber-300/80 mb-2">Sample data, not a model output.</p>
-);
 
 const SentimentPanel: React.FC<{ text: string }> = ({ text }) => {
     const { result, error } = useClassification(text, true);
